@@ -1,0 +1,58 @@
+.cake-wrap {
+  position: relative;
+  width: 300px;
+  max-width: 76vw;
+  margin: 4px auto 0;
+  touch-action: none;
+  cursor: pointer;
+}
+.cake-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flick 0.18s ease-in-out infinite alternate;
+}
+.flame.out {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+@keyframes flick {
+  from {
+    transform: scale(var(--f, 1)) rotate(-3deg);
+  }
+  to {
+    transform: scale(calc(var(--f, 1) * 1.06), calc(var(--f, 1) * 0.94)) rotate(3deg);
+  }
+}
+.smoke {
+  fill: rgba(200, 215, 212, 0.55);
+  animation: smoke 1.6s ease-out forwards;
+}
+@keyframes smoke {
+  to {
+    transform: translate(var(--dx, 0px), -60px) scale(2.4);
+    opacity: 0;
+  }
+}
+.mic-meter {
+  width: 160px;
+  height: 4px;
+  border-radius: 4px;
+  margin: 8px auto 0;
+  background: rgba(120, 180, 175, 0.2);
+  overflow: hidden;
+  display: none;
+}
+.mic-meter i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #9ff3f7, #3fcbd8);
+  box-shadow: 0 0 8px #78e6ee;
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>TeeteePor's Christmas Café Cottage</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b7dfcf'/%3E%3Cpath d='M6 13h16v5a8 8 0 0 1-16 0zm16 1h2a3 3 0 0 1 0 6h-3M7 27h16' fill='none' stroke='%235b3a29' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="preload" href="fonts/princesssofia.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/AreYouSerious-Regular.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="fonts/CourierNew.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="fonts/Rany-Medium.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="fonts/Afterglow.otf" as="font" type="font/otf" crossorigin />
+    <link rel="preload" href="fonts/Unkempt-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="modulepreload" href="js/app.js" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/stations.css" />
+    <link rel="stylesheet" href="styles/cafe-extras.css" />
+    <link rel="stylesheet" href="styles/room.css" />
+    <link rel="stylesheet" href="styles/mobile.css" />
+    <link rel="stylesheet" href="styles/wish.css" />
+    <link rel="stylesheet" href="styles/station-panels.css" />
+    <link rel="stylesheet" href="styles/christmas.css" />
+    <link rel="stylesheet" href="styles/photo-mode.css" />
+    <link rel="stylesheet" href="styles/usage-notice.css" />
+  </head>
+  <body class="stage christmas">
+    <canvas id="gl"></canvas>
+    <div id="tags"></div>
+    <div id="title"><span class="glow-title" id="tt"></span><span class="sub" id="tsub"></span></div>
+    <div id="intro">
+      <div class="k" id="ik"></div>
+      <div id="iline"></div>
+      <div id="isub"></div>
+      <div id="imeter"><i></i></div>
+      <div id="iact"></div>
+    </div>
+    <div class="haze"></div>
+    <div class="grain" id="grain"></div>
+    <div class="hint" id="hint">Drag to explore · tap a glowing label or object</div>
+    <div id="loading" role="status">
+      <span class="glow-title"></span>
+      <div class="bar"><i id="loadbar"></i></div>
+      <p>Setting up the cottage</p>
+    </div>
+    <section id="simple-room" hidden>
+      <h1>TeeteePor's Christmas Café Cottage</h1>
+      <p>Explore all seven little stops from here</p>
+      <div id="station-switches"></div>
+    </section>
+    <noscript>Please enable JavaScript in your browser to visit the cottage.</noscript>
+    <script src="content.js"></script>
+    <script src="src/photos.js"></script>
+    <script src="src/guest-data.js"></script>
+    <script src="src/microphone.js"></script>
+    <script src="src/stations.js"></script>
+    <script src="src/photo-mode.js"></script>
+    <script src="src/usage-notice.js"></script>
+    <script type="module" data-room src="js/app.js"></script>
+    <script src="src/entry.js"></script>
+  </body>
+</html>

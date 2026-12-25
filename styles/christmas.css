@@ -1,0 +1,579 @@
+/* TeeteePor 的聖誕生咖小屋 — cranberry, pine, champagne gold and warm ivory. */
+
+@font-face {
+  font-family: 'Are You Serious';
+  src: url('../fonts/AreYouSerious-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cottage Courier';
+  src: url('../fonts/CourierNew.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rany';
+  src: url('../fonts/Rany-Medium.otf') format('opentype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Afterglow';
+  src: url('../fonts/Afterglow.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.christmas #title .glow-title,
+.christmas #loading .glow-title {
+  font-family: 'Afterglow', cursive;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+:root {
+  --aqua: #e8b94f;
+  --aqua-deep: #cb922d;
+  --aqua-core: #fff2bf;
+  --ink: #432d29;
+  --ink-soft: #7b5d4e;
+  --glass: rgba(255, 238, 182, 0.52);
+
+  /* Station-panel tokens keep their original contrast roles under a holiday palette. */
+  --choco: #761c2b;
+  --choco2: #a02e40;
+  --cream: #fff8e8;
+  --cream2: #f8e6c3;
+  --mint: #e7b84f;
+  --mint2: #247158;
+  --mintd: #16523f;
+  --inkc: #452d29;
+}
+
+body.stage.christmas {
+  background: #173d34;
+  color: #432d29;
+}
+
+/* Slow, soft indoor snowfall above the miniature room. */
+body.stage.christmas::before {
+  content: '';
+  position: fixed;
+  inset: -18vh -8vw;
+  z-index: 4;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 250, 232, 0.95) 0 1.3px, transparent 1.9px),
+    radial-gradient(circle, rgba(255, 244, 211, 0.86) 0 2px, transparent 2.7px),
+    radial-gradient(circle, rgba(235, 249, 242, 0.75) 0 1px, transparent 1.6px);
+  background-size:
+    83px 127px,
+    137px 173px,
+    191px 233px;
+  background-position:
+    12px 24px,
+    55px 71px,
+    103px 19px;
+  opacity: 0.8;
+  animation: cottage-snow 23s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes cottage-snow {
+  0% {
+    transform: translate3d(18px, -5%, 0) rotate(0.001deg);
+  }
+  50% {
+    transform: translate3d(-10px, 3%, 0) rotate(0.001deg);
+  }
+  100% {
+    transform: translate3d(-32px, 11%, 0) rotate(0.001deg);
+  }
+}
+
+.christmas .haze {
+  background:
+    radial-gradient(ellipse at 50% 32%, rgba(255, 231, 161, 0.15), rgba(255, 231, 161, 0) 62%),
+    linear-gradient(180deg, rgba(34, 92, 74, 0.1), rgba(112, 29, 43, 0.07));
+}
+
+/* Opening, loading and the glass station labels. */
+.christmas #loading {
+  background: radial-gradient(ellipse at 50% 44%, #235f4d 0%, #143d33 56%, #0d2923 100%);
+}
+.christmas #loading .glow-title {
+  color: #fff0ad;
+  -webkit-text-stroke: 0.4px rgba(255, 247, 211, 0.8);
+  text-shadow:
+    0 0 3px #fff6cf,
+    0 0 12px #ffd36a,
+    0 0 28px rgba(246, 196, 83, 0.8);
+}
+.christmas #loading .bar {
+  background: rgba(255, 226, 151, 0.18);
+}
+.christmas #loading .bar i {
+  background: linear-gradient(90deg, #f6d77e, #e9a83b);
+  box-shadow: 0 0 10px rgba(255, 211, 106, 0.9);
+}
+.christmas #loading p {
+  color: #f7dfa0;
+}
+
+.christmas .tag {
+  font-family: 'Cottage Courier', 'Courier New', Courier, monospace;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  background: linear-gradient(180deg, rgba(255, 250, 231, 0.96), rgba(247, 221, 158, 0.9));
+  border-color: rgba(255, 247, 219, 0.98);
+  box-shadow:
+    0 0 8px rgba(255, 213, 115, 0.95),
+    0 0 20px rgba(240, 170, 72, 0.42),
+    inset 0 0 6px rgba(255, 255, 255, 0.9);
+  color: #8b2131;
+  text-shadow:
+    0 0 2px #fff9df,
+    1px 1px 2px rgba(120, 40, 38, 0.24);
+}
+.christmas .tag small {
+  font-family: inherit;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0;
+  color: #174f40;
+}
+.christmas .tag:hover,
+.christmas .tag:focus-visible {
+  box-shadow:
+    0 0 10px #ffe594,
+    0 0 30px rgba(255, 199, 88, 0.9),
+    inset 0 0 8px #fff8d6;
+  outline: none;
+}
+.christmas .tag.done {
+  color: #8b2131;
+}
+.christmas .tag.done::after {
+  color: #fff7c8;
+  text-shadow:
+    0 0 6px #ffd263,
+    0 0 12px #e9a83b;
+}
+.christmas .tag.next {
+  animation: cottage-tag-pulse 1.8s ease-in-out infinite;
+}
+@keyframes cottage-tag-pulse {
+  50% {
+    box-shadow:
+      0 0 14px #fff0ad,
+      0 0 38px rgba(255, 197, 84, 0.98),
+      inset 0 0 8px #fffbe8;
+  }
+}
+
+.christmas #title .sub {
+  display: inline-block;
+  margin-top: 0.45em;
+  padding: 4px 13px 5px;
+  border-radius: 999px;
+  background: rgba(13, 49, 41, 0.7);
+  box-shadow: 0 2px 12px rgba(10, 38, 31, 0.2);
+  font-family: 'Cafe Sans', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #ffe9ad;
+  text-shadow:
+    0 1px 2px rgba(34, 22, 12, 0.75),
+    0 0 8px rgba(255, 211, 106, 0.56);
+}
+.christmas #title .sub .open-today {
+  text-transform: uppercase;
+}
+.christmas #title.finale .glow-title {
+  animation: cottage-finale-glow 1.6s ease-in-out 3;
+}
+@keyframes cottage-finale-glow {
+  50% {
+    text-shadow:
+      0 0 2px #fff,
+      0 0 10px #ffe38a,
+      0 0 30px #f7c453,
+      0 0 70px rgba(247, 196, 83, 0.92);
+  }
+}
+
+.christmas .hint {
+  color: #fff0c2;
+  background: rgba(16, 55, 45, 0.84);
+  border: 1px solid rgba(242, 201, 108, 0.7);
+  box-shadow: 0 5px 22px rgba(7, 28, 23, 0.22);
+}
+
+.christmas #cafe-sound {
+  color: #742032;
+}
+.christmas #cafe-sound button,
+.christmas #cafe-sound summary {
+  color: #742032;
+  background: rgba(255, 248, 224, 0.94);
+  border-color: #ffe6a3;
+  box-shadow: 0 3px 14px rgba(8, 33, 27, 0.22);
+}
+.christmas #cafe-sound button:hover {
+  background: #fffdf4;
+}
+.christmas #cafe-sound button:focus-visible,
+.christmas #cafe-sound summary:focus-visible {
+  outline-color: #ffd36a;
+}
+.christmas .music-credit {
+  color: #573932;
+  background: #fff8e8;
+  border-color: #e4c26f;
+}
+.christmas .music-credit a {
+  color: #1b6a52;
+}
+
+.christmas #intro {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0px;
+  --zoom: 1;
+  --spot-x: 50%;
+  --spot-y: 0%;
+  width: 680px;
+  max-width: 92vw;
+  padding: 31px 40px 29px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 250, 235, 0.94), rgba(255, 239, 205, 0.9));
+  border: 1px solid #ffe9a6;
+  box-shadow:
+    0 0 32px rgba(255, 205, 103, 0.35),
+    0 20px 50px rgba(25, 61, 51, 0.26);
+  transform: translate(-50%, 20px) perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translateY(var(--lift)) scale(var(--zoom));
+  transform-style: preserve-3d;
+  transition:
+    opacity 0.6s,
+    transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.24s ease;
+  will-change: transform;
+}
+.christmas #intro.show {
+  transform: translate(-50%, 0) perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translateY(var(--lift)) scale(var(--zoom));
+}
+.christmas #intro.show.is-pointing {
+  box-shadow:
+    0 0 38px rgba(255, 205, 103, 0.48),
+    0 26px 58px rgba(25, 61, 51, 0.3);
+}
+.christmas #intro.show.is-pressing {
+  transform: translate(-50%, 0) perspective(950px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))
+    translateY(3px) scale(0.988);
+  transition-duration: 0.6s, 0.1s, 0.1s;
+}
+.christmas #intro::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 30px;
+  pointer-events: none;
+  opacity: 0;
+}
+.christmas #intro.is-switching::before {
+  animation: intro-card-pulse 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.christmas #intro::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    230px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 255, 255, 0.52),
+    rgba(255, 255, 255, 0) 72%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.christmas #intro.is-pointing::after {
+  opacity: 1;
+}
+@keyframes intro-card-pulse {
+  0% {
+    opacity: 0.85;
+    box-shadow: 0 0 0 0 rgba(255, 213, 122, 0.62);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 18px rgba(255, 213, 122, 0);
+  }
+}
+.christmas #intro .k {
+  max-width: 260px;
+  margin: 0 auto 12px;
+  color: #5b4745;
+  font-family: 'Cafe Sans', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: 0.012em;
+  white-space: normal;
+  text-wrap: balance;
+}
+.christmas #iline {
+  color: #641d2b;
+  font-family: 'Are You Serious', 'Afterglow', cursive;
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.008em;
+  margin: 0 0 10px;
+  min-height: 0;
+  text-wrap: balance;
+  -webkit-text-stroke: 6px #fffaf0;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 2px rgba(83, 43, 38, 0.24));
+}
+.christmas #isub {
+  display: block;
+  margin: 0 auto;
+  color: #5d4d49;
+  font-family: 'Cafe Sans', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  min-height: 0;
+  text-wrap: balance;
+}
+.christmas #iact {
+  margin-top: 21px;
+  min-height: 0;
+}
+.christmas #intro .btn {
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    box-shadow 0.18s ease;
+}
+@media (hover: hover) {
+  .christmas #intro .btn:hover {
+    transform: translateY(-2px) scale(1.03);
+    filter: brightness(1.06);
+  }
+}
+.christmas #imeter {
+  background: rgba(130, 42, 49, 0.16);
+}
+.christmas #imeter i {
+  background: linear-gradient(90deg, #f6d77e, #d99a36);
+}
+
+/* Station panels: gilded storybook cards with candy-striped tops. */
+.christmas .ov-bg {
+  background: rgba(17, 43, 35, 0.46);
+  -webkit-backdrop-filter: blur(8px) saturate(0.9);
+  backdrop-filter: blur(8px) saturate(0.9);
+}
+.christmas .ov-panel {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 237, 177, 0.44), transparent 43%),
+    var(--cream);
+  border-color: #1e6851;
+  box-shadow:
+    0 0 0 2px #e3b657 inset,
+    0 24px 60px rgba(8, 30, 24, 0.42),
+    0 0 32px rgba(244, 193, 88, 0.16);
+}
+.christmas .ov-panel::before {
+  height: 14px;
+  background:
+    radial-gradient(circle at 7px 7px, #ffe4a0 2.15px, transparent 2.8px) 0 0 / 18px 14px,
+    repeating-linear-gradient(90deg, #a72238 0 36px, #17604b 36px 72px);
+  opacity: 1;
+}
+.christmas .ov-panel::after {
+  content: '✦';
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  z-index: 1;
+  color: #d39b35;
+  font: 16px/1 Georgia, serif;
+  text-shadow: 0 1px 0 #fff5d1;
+  pointer-events: none;
+}
+.christmas .ov-close {
+  color: #9a2a3c;
+}
+.christmas .ov-close:hover {
+  color: #651a28;
+}
+.christmas .ov-kicker {
+  color: #1c6b53;
+}
+.christmas .st-line {
+  color: #7b1f2f;
+}
+.christmas .st-sub {
+  color: #8e3744;
+}
+.christmas .btn {
+  color: #fff7df;
+  background: linear-gradient(180deg, #b32d42, #861b2e);
+  box-shadow:
+    0 6px 16px rgba(103, 28, 38, 0.3),
+    inset 0 1px 0 rgba(255, 205, 185, 0.2);
+}
+.christmas .btn.ghost {
+  color: #7b1f2f;
+  background: #fff8e8;
+  box-shadow: inset 0 0 0 2px #d4a13d;
+}
+
+/* Cards: pine-green sleeves with gold foil dots, ivory photo-card backs. */
+.christmas .sleeve {
+  background:
+    radial-gradient(circle at 10px 10px, rgba(255, 223, 139, 0.9) 3px, transparent 3.7px) 0 0 / 22px 22px,
+    #1d6a52;
+  box-shadow:
+    0 10px 24px rgba(37, 23, 20, 0.26),
+    inset 0 0 0 5px rgba(255, 236, 180, 0.6);
+}
+.christmas .pc-back {
+  padding: 18px 10px;
+  background:
+    radial-gradient(circle at 8px 8px, rgba(226, 180, 85, 0.58) 2.4px, transparent 3px) 0 0 / 18px 18px,
+    #fff8e7;
+}
+.christmas .pc-back .script {
+  max-width: 100%;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1.24;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.christmas .pc-back p {
+  color: #4c302a;
+  background: #fffdf4;
+  box-shadow: 0 0 0 1.5px #d9ae58;
+  font: 400 15.5px/1.55 var(--writing);
+}
+
+/* Guestbook: a pine-green pinboard with gold pin-dots. */
+.christmas .ov .wall {
+  background:
+    radial-gradient(circle at 9px 9px, rgba(255, 221, 137, 0.72) 2px, transparent 2.7px) 0 0 / 27px 27px,
+    #1d6a52;
+  box-shadow:
+    inset 0 0 0 2px #d5a541,
+    inset 0 0 24px rgba(10, 49, 37, 0.28);
+}
+.christmas .wall .note {
+  color: #4d302b;
+}
+
+/* Smaller holiday details inside the individual stations. */
+.christmas .ov[data-station='dream'] .gacha svg {
+  filter: none;
+}
+.christmas .ov .pola3 {
+  background: #fffaf0;
+}
+.christmas .ov .pola3 .cap {
+  color: #7b1f2f;
+}
+
+@media (max-width: 600px) {
+  .christmas #intro {
+    padding: 26px 18px 22px;
+  }
+  .christmas #intro .k {
+    max-width: 250px;
+    margin-bottom: 11px;
+    font-size: 14px;
+    line-height: 1.42;
+    letter-spacing: 0.01em;
+    white-space: normal;
+  }
+  .christmas #iline {
+    margin-bottom: 8px;
+    font-size: clamp(36px, 10vw, 42px);
+    line-height: 0.96;
+    -webkit-text-stroke-width: 4px;
+  }
+  .christmas #title .glow-title {
+    font-size: 9vw;
+  }
+  .christmas #title .sub {
+    font-size: clamp(8.5px, 2.7vw, 14px);
+    letter-spacing: 0.055em;
+    white-space: nowrap;
+  }
+  .christmas #isub {
+    font-size: 14px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+  .christmas .ov-panel::after {
+    top: 21px;
+    right: 15px;
+  }
+}
+
+@media (max-width: 560px) {
+  .christmas .wall .note.heart {
+    padding: 21% 14% 34%;
+  }
+  .christmas .wall .note.heart b {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .christmas .wall .note.heart span {
+    font-size: 10.5px;
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 480px) {
+  .christmas #title .glow-title {
+    font-size: 8.8vw;
+  }
+}
+
+@media (max-width: 360px) {
+  .christmas #intro {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .christmas #isub {
+    font-size: 14px;
+    letter-spacing: 0.018em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.stage.christmas::before,
+  .christmas .tag.next {
+    animation: none;
+  }
+}

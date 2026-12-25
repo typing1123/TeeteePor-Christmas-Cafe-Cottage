@@ -1,0 +1,157 @@
+// Colour themes for the walls, floor, furniture and lights.
+const AQUA_GLOW = { fill: '#a6f5f9', a: '#8cf0f6', b: '#4fd6e2', c: 'rgba(63,203,216,.65)', d: 'rgba(63,203,216,.35)' };
+
+export const PALETTES = {
+  // TeeteePor's Christmas café cottage — cranberry, pine, champagne gold and warm ivory.
+  christmas: {
+    name: 'Cranberry, Pine & Gold',
+    bg: '#173d34',
+    wall: '#a92d3f',
+    wallLine: '#f3d98f',
+    wallpaper: 'christmas',
+    wainscot: '#1f6650',
+    wainscotDeep: '#154838',
+    frame: '#1f6650',
+    trim: '#f4dfb4',
+    floorA: '#1e5c49',
+    floorB: '#f4ddb0',
+    accent: '#b31f34',
+    accentDeep: '#781524',
+    aqua: '#e6b850',
+    soft: '#edc45e',
+    soft2: '#fff0d2',
+    third: '#f6d77e',
+    neon: '#ffd36a',
+    archPanel: '#164b3b',
+    lit: '#ffd36a',
+    chair: '#b52236',
+    armchair: '#246650',
+    desk: '#efd49a',
+    foil: '#f3d37e',
+    rugDot: '#b31f34',
+    pillow: '#b31f34',
+    balloons: ['#b91f34', '#efc65d', '#247058', '#fff0d2', 'pearl', 'chrome', '#8d1628', '#d6a036'],
+    glow: { fill: '#fff1a8', a: '#ffe08a', b: '#f6c453', c: 'rgba(247,196,83,.62)', d: 'rgba(247,196,83,.34)' },
+    vintage: '#247058',
+    vintageDeep: '#154838',
+    ribbonBase: '#1f6650',
+    flowers: ['#b31f34', '#e76555', '#efc65d', '#fff0d2', '#2d8066'],
+    cake: { icing: '#f3dfb2', drip: '#b31f34', top: 'cherry' },
+    extras: { gingham: true, modRug: true, dotBow: true, vintage: true, tin: true, christmas: true },
+  },
+  // mint pinstripe bedding + lavender ribbons
+  lavender: {
+    name: '薄荷 × 薰衣草',
+    bg: '#dcefe3',
+    wall: '#d3f0de',
+    wallLine: '#5e9f78',
+    wallpaper: 'pinstripe',
+    wainscot: '#a7dcbc',
+    wainscotDeep: '#77b993',
+    frame: '#a7dcbc',
+    trim: '#f8fbf8',
+    floorA: '#bfe6cd',
+    floorB: '#f8fbf8',
+    accent: '#8e84dc',
+    accentDeep: '#6a60bf',
+    soft: '#c8c2f2',
+    soft2: '#eeebfc',
+    third: '#e9f6c8',
+    neon: '#b6a6ff',
+    archPanel: '#4f8f6c',
+    lit: '#b9adff',
+    chair: '#fbfbf8',
+    armchair: '#c8c2f2',
+    desk: '#f5f3ee',
+    foil: '#d3cdf7',
+    rugDot: '#8e84dc',
+    pillow: '#eeebfc',
+    balloons: ['#ffffff', '#a39ae6', '#c8c2f2', 'pearl', '#bfe9cf', 'chrome', '#8e84dc', '#eeebfc'],
+    glow: { fill: '#eae5ff', a: '#cfc4ff', b: '#9a8af0', c: 'rgba(130,112,230,.6)', d: 'rgba(130,112,230,.32)' },
+    extras: { grapes: true },
+  },
+  // mint-core styling — sage mint, lilac, blush, pearls, pink iron café chairs
+  mintcore: {
+    name: '薄荷 × 丁香粉',
+    bg: '#dfece6',
+    wall: '#cfe6dc',
+    wallLine: '#9cc6b5',
+    wallpaper: 'floret',
+    wainscot: '#a8cdbf',
+    wainscotDeep: '#7fae9d',
+    frame: '#a8cdbf',
+    trim: '#fbf8f4',
+    floorA: '#c9e3d8',
+    floorB: '#fbf7f1',
+    accent: '#d98aa8',
+    accentDeep: '#b8668a',
+    soft: '#dcc8f0',
+    soft2: '#f6eefc',
+    third: '#f6efe2',
+    neon: '#f2b8ff',
+    archPanel: '#6f978a',
+    lit: '#f3c6ff',
+    chair: '#f2c3cf',
+    armchair: '#dcc8f0',
+    desk: '#f7f1e6',
+    foil: '#e6e8ee',
+    rugDot: '#b48ad8',
+    pillow: '#f2c3cf',
+    balloons: ['#ffffff', 'pearl', '#cdb5ea', '#f2c3cf', 'chrome', '#cfe6dc', 'pearl', '#d98aa8'],
+    glow: { fill: '#fbeaff', a: '#ecd0ff', b: '#c99be9', c: 'rgba(190,140,225,.6)', d: 'rgba(190,140,225,.32)' },
+    extras: { pearls: true },
+  },
+  // mint chocolate — aqua mint, chocolate brown, cream, polka dots, gingham, disco ball
+  mintchoco: {
+    name: '薄荷巧克力',
+    bg: '#d8efe9',
+    wall: '#c4ece2',
+    wallLine: '#5b3a29',
+    wallpaper: 'polka',
+    wainscot: '#8fd4c5',
+    wainscotDeep: '#62b3a2',
+    frame: '#8fd4c5',
+    trim: '#f8f3ea',
+    floorA: '#a9e0d3',
+    floorB: '#f7efe2',
+    accent: '#5b3a29',
+    accentDeep: '#3e271c',
+    soft: '#d8b9a0',
+    soft2: '#f4e8da',
+    third: '#f7efe2',
+    neon: '#a8fff0',
+    archPanel: '#5b3a29',
+    lit: '#9ff3e6',
+    chair: '#fbf8f3',
+    armchair: '#bfeae0',
+    desk: '#f7efe2',
+    foil: '#dfe3e8',
+    rugDot: '#5b3a29',
+    pillow: '#8a5a44',
+    balloons: ['#ffffff', '#5b3a29', '#bfeae0', 'chrome', '#d8b9a0', 'pearl', '#8fd4c5', '#5b3a29'],
+    glow: AQUA_GLOW,
+    vintage: '#a6dccf',
+    vintageDeep: '#7cc2b1',
+    ribbonBase: '#9fd9cb',
+    flowers: ['#7cc7b8', '#ffffff', '#f4e8da', '#5fb3a4', '#b6e3d8'],
+    cake: { icing: '#eef8f3', drip: '#4a2a1d', top: 'truffle' },
+    extras: { gingham: true, modRug: true, dotBow: true, vintage: true, tin: true },
+  },
+};
+
+export const BASE = { aqua: '#78e6ee', ink: '#3f5753' };
+
+export function getPalette() {
+  const k = new URLSearchParams(location.search).get('pal') || window.CONTENT.palette;
+  const key = Object.hasOwn(PALETTES, k) ? k : 'mintchoco';
+  const p = { key, ...BASE, ...PALETTES[key] };
+  // older names still used around the code
+  p.mint = p.wainscot;
+  p.mintDeep = p.wainscotDeep;
+  p.mintPale = p.wall;
+  p.vintage ||= p.wainscot;
+  p.vintageDeep ||= p.wainscotDeep;
+  p.flowers ||= [p.accent, p.soft, '#ffffff', p.soft2, p.third];
+  p.cake ||= { icing: '#fffdf8', drip: p.soft, top: 'cherry' };
+  return p;
+}

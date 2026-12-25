@@ -1,0 +1,31 @@
+TeeteePor's Christmas Cafe Cottage
+==================================
+
+PREVIEW LOCALLY
+1. Open Terminal in this folder.
+2. Run: python3 -m http.server 8000 --bind 127.0.0.1
+3. Open http://localhost:8000/ in a modern browser.
+Please use a local web server rather than double-clicking index.html.
+
+INTRO CARD
+- Today only... and TAKE YOUR TIME...: clean Cafe Sans, 16px desktop / 14px mobile.
+- Under the tree make a Secret Wish: Are You Serious, deep red with white stroke
+  and soft shadow; tight 0.92 desktop / 0.96 mobile line-height.
+- Main room title: Are You Serious. Station cards and labels: Courier New.
+
+TREE PHOTOS - LANDSCAPE POLAROIDS
+Replace photos/christmas-polaroid-01.jpg ... 05.jpg with your own photos.
+The site centre-crops each photo into a horizontal 3:2 window with a white border,
+thicker bottom edge and caption. Five landscape frames are arranged 2 above 3.
+Click the enlarged Three.js Christmas tree to make the five prints flutter.
+
+MEMORY ROLL
+Five photos: photos/film-01.jpg through photos/film-05.jpg, followed by the
+closing message frame. photos/film-06.jpg has been removed.
+
+ALSO INCLUDED
+- Enlarged procedural Three.js tree, Bokbear mascot, mini cakes and hot drinks.
+- Photo Booth: discard a draft or delete saved wall photos.
+- Single-play soundtrack credit with 3:15 duration label.
+
+This personalized TeeteePor version has not been published.

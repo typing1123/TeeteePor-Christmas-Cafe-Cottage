@@ -1,0 +1,297 @@
+#cafe-photo {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 46;
+  font: 500 13px var(--cn);
+  color: #654b3a;
+  border: 1px solid #fff;
+  background: rgba(255, 252, 241, 0.88);
+  border-radius: 20px;
+  padding: 9px 12px;
+  cursor: pointer;
+  min-height: 38px;
+  backdrop-filter: blur(8px);
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+#cafe-photo:hover {
+  background: #fff;
+}
+#cafe-photo:active {
+  transform: scale(0.96);
+}
+#cafe-photo:focus-visible {
+  outline: 2px solid #638b7b;
+  outline-offset: 3px;
+}
+#cafe-photo:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+body.photo-mode #tags,
+body.photo-mode #title,
+body.photo-mode #hint,
+body.photo-mode #intro {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.photo-mode #gl {
+  cursor: grab;
+  touch-action: none;
+}
+body.photo-mode #gl.photo-dragging {
+  cursor: grabbing;
+}
+#photo-hud[hidden] {
+  display: none;
+}
+#photo-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  color: #fffaf0;
+  font: 500 13px/1.45 var(--cn);
+}
+.photo-frame {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(255, 250, 240, 0.38);
+  border-radius: 20px;
+  box-shadow: inset 0 0 58px rgba(20, 15, 12, 0.18);
+}
+.photo-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 250, 240, 0.92);
+  filter: drop-shadow(0 1px 3px rgba(37, 23, 20, 0.45));
+}
+.photo-corner.tl {
+  top: 10px;
+  left: 10px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 12px 0 0 0;
+}
+.photo-corner.tr {
+  top: 10px;
+  right: 10px;
+  border-left: 0;
+  border-bottom: 0;
+  border-radius: 0 12px 0 0;
+}
+.photo-corner.bl {
+  bottom: 10px;
+  left: 10px;
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 12px;
+}
+.photo-corner.br {
+  right: 10px;
+  bottom: 10px;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 12px 0;
+}
+.photo-caption-top {
+  position: absolute;
+  top: max(70px, calc(env(safe-area-inset-top) + 64px));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 130px);
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(28, 55, 47, 0.66);
+  color: #fff8e8;
+  font-size: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+.photo-status {
+  position: absolute;
+  bottom: max(94px, calc(env(safe-area-inset-bottom) + 88px));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100vw - 36px);
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(28, 55, 47, 0.7);
+  color: #fff8e8;
+  text-align: center;
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+.photo-preview {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(132px, calc(env(safe-area-inset-bottom) + 126px));
+  width: 124px;
+  padding: 6px 6px 7px;
+  border: 2px solid #fffaf0;
+  border-radius: 5px;
+  background: #fffaf0;
+  color: #713021;
+  box-shadow: 0 10px 24px rgba(31, 20, 17, 0.38);
+  transform: rotate(2deg);
+}
+.photo-preview[hidden] {
+  display: none;
+}
+.photo-preview span {
+  display: block;
+  margin-bottom: 4px;
+  font: 14px/1.1 'Afterglow', cursive;
+  text-align: center;
+}
+.photo-preview img {
+  display: block;
+  width: 108px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #382b27;
+}
+.photo-controls {
+  position: absolute;
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 16px));
+  left: max(22px, env(safe-area-inset-left));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: none;
+}
+.photo-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 42px);
+  grid-template-rows: repeat(2, 42px);
+  gap: 4px;
+  pointer-events: auto;
+}
+.photo-dpad button,
+.photo-actions button {
+  border: 1px solid rgba(255, 250, 240, 0.9);
+  background: rgba(255, 252, 241, 0.88);
+  color: #654b3a;
+  font: 600 14px/1 var(--cn);
+  cursor: pointer;
+  min-height: 40px;
+  box-shadow: 0 5px 14px rgba(31, 20, 17, 0.22);
+  backdrop-filter: blur(8px);
+}
+.photo-dpad button {
+  border-radius: 13px;
+  font-size: 16px;
+  touch-action: none;
+}
+.photo-dpad button[data-move='forward'] {
+  grid-column: 2;
+  grid-row: 1;
+}
+.photo-dpad button[data-move='left'] {
+  grid-column: 1;
+  grid-row: 2;
+}
+.photo-dpad button[data-move='back'] {
+  grid-column: 2;
+  grid-row: 2;
+}
+.photo-dpad button[data-move='right'] {
+  grid-column: 3;
+  grid-row: 2;
+}
+.photo-dpad button:active {
+  background: #8b2131;
+  color: #fff8e8;
+  transform: scale(0.95);
+}
+.photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+.photo-actions button {
+  padding: 9px 14px;
+  border-radius: 999px;
+}
+.photo-actions button:hover:not(:disabled) {
+  background: #fff;
+}
+.photo-actions button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+#photo-hud.flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  pointer-events: none;
+  animation: photo-flash 0.4s ease-out;
+}
+@keyframes photo-flash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 600px) {
+  #cafe-photo {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .photo-caption-top {
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    width: calc(100vw - 34px);
+    max-width: none;
+    border-radius: 14px;
+    font-size: 11px;
+  }
+  .photo-status {
+    bottom: max(122px, calc(env(safe-area-inset-bottom) + 116px));
+    font-size: 11px;
+  }
+  .photo-preview {
+    right: max(15px, env(safe-area-inset-right));
+    bottom: max(164px, calc(env(safe-area-inset-bottom) + 158px));
+    width: 100px;
+  }
+  .photo-preview img {
+    width: 84px;
+    height: 56px;
+  }
+  .photo-controls {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(15px, calc(env(safe-area-inset-bottom) + 10px));
+    left: max(14px, env(safe-area-inset-left));
+  }
+  .photo-dpad {
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(2, 38px);
+  }
+  .photo-dpad button {
+    min-height: 36px;
+  }
+  .photo-actions button {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #photo-hud.flash::after {
+    animation-duration: 0.01s;
+  }
+}
+

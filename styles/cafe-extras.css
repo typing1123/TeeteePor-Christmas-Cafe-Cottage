@@ -1,0 +1,70 @@
+#cafe-sound {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  top: max(12px, env(safe-area-inset-top));
+  z-index: 46;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #654b3a;
+  font: 500 13px var(--cn);
+}
+#cafe-sound button,
+#cafe-sound summary {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #fff;
+  background: rgba(255, 252, 241, 0.88);
+  border-radius: 20px;
+  padding: 9px 12px;
+  cursor: pointer;
+  min-height: 38px;
+  backdrop-filter: blur(8px);
+}
+#cafe-sound button:hover {
+  background: #fff;
+}
+#cafe-sound button:focus-visible,
+#cafe-sound summary:focus-visible {
+  outline: 2px solid #638b7b;
+  outline-offset: 3px;
+}
+#cafe-sound details {
+  position: relative;
+}
+#cafe-sound summary {
+  list-style: none;
+  padding: 9px 11px;
+}
+#cafe-sound summary::-webkit-details-marker {
+  display: none;
+}
+.music-credit {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 220px;
+  padding: 16px;
+  background: #fffaf0;
+  border: 1px solid #d7c8b6;
+  border-radius: 12px;
+  line-height: 1.7;
+  font-size: 12px;
+  box-shadow: 0 8px 30px #513c2222;
+}
+.music-credit a {
+  color: #3c6f5f;
+}
+@media (max-width: 600px) {
+  #cafe-sound {
+    gap: 4px;
+    font-size: 13px;
+  }
+  #cafe-sound button {
+    padding: 8px 10px;
+  }
+  .music-credit {
+    left: auto;
+    right: -30px;
+  }
+}

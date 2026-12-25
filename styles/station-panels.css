@@ -1,0 +1,285 @@
+.pc-zone {
+  overflow: hidden;
+}
+.pc-zone.collected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 205px;
+}
+.pc {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pc-tilt {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.23s ease-out;
+}
+.pc.tracking .pc-tilt {
+  transition: none;
+}
+.pc.tracking .holo {
+  opacity: 0.78;
+}
+.pc-zone .sleeve {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  color: var(--choco);
+}
+.sleeve .sleeve-no {
+  display: block;
+  margin: 2px 0 0;
+  font:
+    400 14px/1.25 'Unkempt',
+    cursive;
+  letter-spacing: 0.045em;
+  text-transform: capitalize;
+}
+.pc-front .no,
+.pc-back time {
+  font-family: 'Unkempt', cursive;
+  font-style: normal;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.gacha-stage .coupon {
+  width: 100%;
+  max-width: 420px;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  padding: 15px 18px;
+}
+.coupon > div {
+  min-width: 0;
+}
+.coupon .scr {
+  height: auto;
+  min-height: 110px;
+  align-self: stretch;
+}
+.coupon .prize {
+  visibility: hidden;
+  width: 100%;
+  padding: 10px 8px;
+  overflow-wrap: break-word;
+}
+.coupon .prize em,
+.coupon .prize b,
+.coupon .prize span {
+  display: block;
+}
+.coupon .prize span {
+  padding: 2px 0 0;
+}
+.coupon .scr canvas {
+  display: block;
+}
+.gacha-stage .capsule {
+  pointer-events: none;
+}
+.gacha-stage .capsule.drop:not(.open) {
+  pointer-events: auto;
+}
+.wallet i {
+  line-height: 1.4;
+}
+
+.ov .wall {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 18px 15px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 9px 9px, rgba(91, 58, 41, 0.58) 2px, transparent 2.6px) 0 0 / 27px 27px,
+    var(--mint);
+  box-shadow: inset 0 0 0 2px var(--choco);
+}
+.wall .note {
+  width: 100%;
+  min-height: 92px;
+  padding: 14px 10px 12px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--paper-color);
+  transform: rotate(var(--paper-angle));
+  box-shadow: 1px 5px 8px rgba(60, 40, 30, 0.15);
+  -webkit-appearance: none;
+  appearance: none;
+  align-self: center;
+  justify-content: center;
+}
+.wall .note::before {
+  left: 50%;
+  right: auto;
+  top: 5px;
+  transform: translateX(-50%);
+}
+.wall .note b {
+  padding: 0;
+  font: 500 13px/1.22 'Rany', var(--cn);
+}
+.wall .note span {
+  font-size: 11px;
+  line-height: 1.36;
+  background: none;
+  overflow-wrap: break-word;
+}
+.wall .note.heart {
+  min-height: 100px;
+  padding: 21% 14% 34%;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+}
+.wall .note.heart span {
+  font-size: 10.5px;
+  line-height: 1.32;
+}
+.note.heart::before {
+  display: none;
+}
+.note .heart-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--paper-color);
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 3px rgba(60, 40, 30, 0.15));
+}
+.note.heart b,
+.note.heart span {
+  position: relative;
+}
+.wall .note:focus-visible {
+  outline-offset: 2px;
+}
+.note-full .card {
+  width: 100%;
+  max-width: 100%;
+}
+.note-full {
+  width: 88vw;
+  max-width: 380px;
+}
+
+@media (max-width: 560px) {
+  .ov .wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px 13px;
+  }
+  .gacha-stage .coupon {
+    width: 100%;
+    max-width: 358px;
+    padding: 12px 14px;
+    gap: 9px;
+  }
+  .coupon .k {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+  .coupon .t {
+    font-size: 29px;
+  }
+}
+@media (max-width: 360px) {
+  .ov .wall {
+    padding: 12px 9px;
+    gap: 7px;
+  }
+  .wall .note {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .wall .note.heart {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+  .wall .note span {
+    font-size: 10.5px;
+  }
+  .coupon .prize {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .coupon .prize b {
+    font-size: 25px;
+  }
+}
+@media (max-height: 690px) and (pointer: coarse) {
+  .pc-zone {
+    height: 290px;
+  }
+  .pc-zone .pc {
+    width: 168px;
+    height: 246px;
+    margin-left: -84px;
+  }
+  .pc-zone .sleeve {
+    width: 178px;
+    height: 254px;
+  }
+  .gacha-stage {
+    height: 302px;
+  }
+  .gacha-stage .gacha {
+    width: 176px;
+    margin-left: -88px;
+  }
+  .gacha-stage .capsule {
+    top: 214px;
+  }
+  .gacha-stage .coupon {
+    top: 62px;
+  }
+}
+@media (max-width: 360px) and (max-height: 590px) {
+  .ov[data-station='dream'] .st-line,
+  .ov[data-station='card'] .st-line {
+    font-size: 18px;
+    letter-spacing: 0.01em;
+  }
+  .pc-zone {
+    height: 254px;
+  }
+  .pc-zone .pc {
+    width: 150px;
+    height: 219px;
+    margin-left: -75px;
+  }
+  .pc-zone .sleeve {
+    width: 159px;
+    height: 228px;
+  }
+  .pc-zone.collected {
+    height: 138px;
+  }
+  .pc-shelf {
+    min-height: 40px;
+  }
+  .pc-shelf i {
+    width: 27px;
+    height: 38px;
+  }
+  .gacha-stage {
+    height: 264px;
+  }
+  .gacha-stage .gacha {
+    width: 149px;
+    margin-left: -74.5px;
+  }
+  .gacha-stage .capsule {
+    top: 181px;
+  }
+}
